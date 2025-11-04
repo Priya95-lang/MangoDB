@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🔗 User-Group Relationships</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>🔗 User-Group Relationships</h1>
+
+  <nav>
+    <a href="/add">➕ Add Relationship</a>
+    <a href="/add-user">👤 Add User</a>
+    <a href="/add-group">👥 Add Group</a>
+    <a href="/">🏠 Home</a>
+  </nav>
+
+  <% if (typeof userCount !== 'undefined') { %>
+    <div class="summary">
+      <div class="card">
+        <h2>👤 Total Users</h2>
+        <p><%= userCount %></p>
+      </div>
+      <div class="card">
+        <h2>👥 Total Groups</h2>
+        <p><%= groupCount %></p>
+      </div>
+      <div class="card">
+        <h2>🔗 Relationships</h2>
+        <p><%= relationshipCount %></p>
+      </div>
+    </div>
+  <% } %>
+
+  <section>
+    <h2>📁 Linked Users and Groups</h2>
+    <% if (userGroups && userGroups.length > 0) { %>
+      <ul>
+        <% userGroups.forEach(ref => { %>
+          <li>
+            <strong><%= ref.user_id?.name  %></strong> is 
+            <em><%= ref.role  %></em> in 
+            <strong><%= ref.group_id?.name  %></strong>
+          </li>
+        <% }) %>
+      </ul>
+    <% } else { %>
+      <p class="empty">No relationships found. Start by linking users to groups!</p>
+    <% } %>
+  </section>
+</body>
+</html>

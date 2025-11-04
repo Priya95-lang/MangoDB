@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>➕ Add Relationship</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    /* 🌙 Background & Page Styling */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom right, #0d1b2a, #1b263b);
+  color: white;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+/* 💠 Page Title */
+h1 {
+  margin-top: 30px;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* 🧭 Navigation Buttons */
+nav {
+  margin-top: 10px;
+}
+nav a {
+  text-decoration: none;
+  margin: 5px;
+  padding: 10px 20px;
+  color: white;
+  background: #007bff;
+  border-radius: 25px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+nav a:hover {
+  background: #0056b3;
+}
+
+/* ✅ Form Container */
+.form-box {
+  max-width: 450px;
+  margin: 30px auto;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  text-align: left;
+}
+
+/* 📝 Label Styling */
+label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* 📥 Input + Select Fields */
+input[type="text"], select {
+  width: 50%;
+  padding: 10px;
+  margin-bottom: 18px;
+  border-radius: 5px 5px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: #ffffff;
+  color: #000000;
+}
+
+/* ✅ Submit Button */
+button {
+  width: 50%;
+  padding: 12px;
+  font-size: 16px;
+  background-color: #00c9a7;
+  color: white;
+  border: none;
+  border-radius: 8px 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background-color: #9f4200;
+}
+
+  </style>
+</head>
+<body>
+  <h1>➕ Add User-Group Relationship</h1>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="/">🏠 Home</a>
+    <a href="/add-user">👤 Add User</a>
+    <a href="/add-group">👥 Add Group</a>
+  </nav>
+
+  <!-- ✅ Summary Section is completely removed -->
+
+  <!-- ✅ Add Relationship Form -->
+  <form action="/add" method="POST">
+    <label>Select User:</label>
+    <select name="user_id" required>
+      <option value="" disabled selected>-- Select User --</option>
+      <% users.forEach(user => { %>
+        <option value="<%= user._id %>"><%= user.name %></option>
+      <% }); %>
+    </select>
+
+    <label>Select Group:</label>
+    <select name="group_id" required>
+      <option value="" disabled selected>-- Select Group --</option>
+      <% groups.forEach(group => { %>
+        <option value="<%= group._id %>"><%= group.name %> — <%= group.topic %></option>
+      <% }); %>
+    </select>
+
+    <label>Role (Optional):</label>
+    <input type="text" name="role" placeholder="e.g. Leader, Member">
+
+    <button type="submit">✅ Add Relationship</button>
+  </form>
+</body>
+</html>
